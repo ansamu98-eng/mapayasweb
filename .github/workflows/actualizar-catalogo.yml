@@ -1,0 +1,71 @@
+name: Actualizar catálogo desde Mapayas ERP
+
+# El ERP de Mapayas escribe el catálogo en la hoja pública
+# "Mapayas – Catálogo web" (Google Sheets). Este flujo la lee cada
+# 5 minutos y genera catalogo/catalogo.json, que es lo que muestra la página.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  push:
+    paths: ["catalogo/.actualizar"]
+
+permissions:
+  contents: write
+
+jobs:
+  catalogo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bajar catálogo de Google Sheets
+        env:
+          SHEET_ID: 1EuuCKj6Sz9OTzLX4X_zOcrVAQ85taAp5nrLev6HA3_o
+        run: |
+          curl -sSL -o cat.csv "https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Catalogo"
+          curl -sSL -o info.csv "https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Info&range=A1:B1&headers=0" || true
+          python3 - <<'PY'
+          import csv, json, sys, datetime
+          try:
+              rows = list(csv.DictReader(open('cat.csv', encoding='utf-8')))
+          except Exception as e:
+              print('No se pudo leer la hoja:', e); sys.exit(0)
+          if rows and 'Producto' not in rows[0]:
+              print('La hoja no es pública o cambió de formato; se deja el catálogo anterior.'); sys.exit(0)
+          def num(x):
+              try: return int(float(str(x).replace(',', '').strip() or 0))
+              except ValueError: return 0
+          EST = {'disponible': 'D', 'últimas unidades': 'U', 'ultimas unidades': 'U', 'agotado': 'A'}
+          items = []
+          for r in rows:
+              pid, prod = (r.get('ID') or '').strip(), (r.get('Producto') or '').strip()
+              if not pid or not prod: continue
+              est = EST.get((r.get('Estado') or '').strip().lower(), 'D')
+              items.append([pid, (r.get('Marca') or '').strip(), prod, (r.get('Variante') or '').strip(), (r.get('Presentación') or '').strip(),
+                            (r.get('Categoría') or '').strip(), (r.get('Necesidades') or '').strip(), num(r.get('Precio')), num(r.get('Precio antes')),
+                            est, (r.get('Descripción') or '').strip(), (r.get('Foto') or '').strip()])
+          upd = None
+          try:
+              fila = next(csv.reader(open('info.csv', encoding='utf-8')))
+              t = fila[1].strip().lstrip("'")
+              datetime.datetime.strptime(t, '%Y-%m-%d %H:%M')
+              upd = t.replace(' ', 'T') + ':00-06:00'
+          except Exception:
+              pass
+          if not items and not upd:
+              print('La hoja vino vacía; se deja el catálogo anterior.'); sys.exit(0)
+          out = {'updatedAt': upd or datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'p': items}
+          json.dump(out, open('catalogo/catalogo.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+          print('OK:', len(items), 'productos')
+          PY
+
+      - name: Guardar si cambió
+        run: |
+          git config user.name "Mapayas robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalogo/catalogo.json
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Catálogo automático desde Mapayas ERP"
+          git push

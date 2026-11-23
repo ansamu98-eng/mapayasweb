@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapayas Skincare · Productos originales y asesoría de la piel</title>
+<meta name="description" content="Skincare original en Costa Rica con asesoría profesional de la Dra. María Paula Campos, farmacéutica y máster en dermocosmética. Envíos a todo el país.">
+<meta property="og:title" content="Mapayas Skincare">
+<meta property="og:description" content="Productos originales y asesoría profesional para su piel. Envíos a todo el país.">
+<meta name="theme-color" content="#E0893B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#FBF6F1; --cream:#F5EADF; --surface:#FFFFFF; --ink:#3A2A20; --muted:#7A6A5F; --line:#EDE1D6;
+  --brand:#E0893B; --brand-d:#B9661F; --brand-l:#FBE5D2; --ok:#2F7A52; --warn:#B26B00; --off:#A59A92;
+  --serif:"Fraunces", Georgia, serif; --sans:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select{font-family:inherit;font-size:15px;color:var(--ink)}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.3px;line-height:1.15;margin:0;text-wrap:balance}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+/* header */
+.hd{position:sticky;top:0;z-index:30;background:rgba(251,246,241,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:22px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.5px}
+.brand i{width:38px;height:38px;border-radius:50%;background:var(--brand);display:grid;place-items:center;color:#fff;font-style:normal;font-size:20px;font-family:var(--serif);font-weight:600}
+.nav{display:flex;gap:20px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{background:var(--brand-d);border-color:var(--brand-d)}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}
+.btn.wa{background:#1F8A4C;border-color:#1F8A4C;color:#fff}
+/* hero */
+.hero{padding:56px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--brand-d);margin-bottom:14px}
+.hero h1{font-size:clamp(36px,5.2vw,60px)}
+.hero h1 em{font-style:italic;color:var(--brand-d)}
+.hero p{font-size:18px;color:var(--muted);max-width:540px;margin:18px 0 26px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:14px;font-weight:600;color:var(--muted)}
+.trust span::before{content:"✓";color:var(--brand);margin-right:6px;font-weight:700}
+.hero-art{position:relative;aspect-ratio:1/1.05;border-radius:44% 56% 52% 48%/48% 44% 56% 52%;background:radial-gradient(circle at 30% 30%,#F7C79A,var(--brand) 70%);display:grid;place-items:center;box-shadow:0 30px 60px rgba(185,102,31,.22)}
+.hero-art .card{background:#fff;border-radius:22px;padding:20px 22px;width:78%;box-shadow:0 16px 40px rgba(58,42,32,.18)}
+.hero-art .card b{font-family:var(--serif);font-size:20px;display:block;margin-bottom:6px}
+.hero-art .card small{color:var(--muted);font-size:13px}
+.hero-art .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tag{display:inline-block;padding:5px 11px;border-radius:99px;background:var(--brand-l);color:var(--brand-d);font-size:12px;font-weight:700}
+/* sections */
+section{padding:56px 0}
+.sh{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{font-size:clamp(28px,3.6vw,40px)}
+.sh p{color:var(--muted);margin:6px 0 0;max-width:620px}
+.sh .grow{flex:1;min-width:260px}
+/* catálogo */
+.needs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.needs::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;height:42px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;white-space:nowrap}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 22px}
+.tools input,.tools select{height:46px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:var(--surface)}
+.tools input{flex:1;min-width:220px}
+.count{font-size:14px;color:var(--muted);margin:-8px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;text-align:left;padding:0}
+.pc:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(58,42,32,.1)}
+.pc.off{opacity:.62}
+.ph{aspect-ratio:1/1;background:var(--cream);position:relative;display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .ini{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--brand-d)}
+.ph .ini svg{width:62px;height:62px;opacity:.85}
+.ph .ini span{font-family:var(--serif);font-size:15px;font-weight:600;text-align:center;padding:0 12px;color:var(--ink);opacity:.75}
+.badge{position:absolute;top:12px;left:12px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px;flex:1}
+.pb .mk{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.pb .nm{font-weight:700;font-size:16px;line-height:1.3}
+.pb .vr{font-size:14px;color:var(--muted)}
+.pb .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.price{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.price s{font-weight:500;font-size:13px;color:var(--muted);margin-right:4px}
+.av{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.av::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.av.D{color:var(--ok)} .av.U{color:var(--warn)} .av.A{color:var(--off)}
+.empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--muted)}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(58,42,32,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(760px,100%);max-height:92vh;overflow:auto;background:var(--surface);border-radius:28px 28px 0 0;z-index:60;transition:transform .25s ease;padding-bottom:env(safe-area-inset-bottom)}
+.sheet.on{transform:translate(-50%,0)}
+.sheet .grab{width:44px;height:5px;border-radius:99px;background:var(--line);margin:10px auto 0}
+.sheet .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);font-size:18px}
+.sd{display:grid;grid-template-columns:260px 1fr;gap:24px;padding:22px 26px 28px}
+.sd .ph{border-radius:20px}
+.sd h3{font-size:28px;margin:4px 0 2px}
+.sd .desc{color:var(--muted);margin:12px 0}
+.sd .tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.sd .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sd .note{font-size:13px;color:var(--muted);margin-top:12px}
+/* asesoría */
+.ase{background:var(--ink);color:#fff;border-radius:36px;padding:48px;display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.ase h2{font-size:clamp(28px,3.6vw,42px)}
+.ase h2 em{color:#F7C79A;font-style:italic}
+.ase p{color:#E8DCD2}
+.dra{background:linear-gradient(160deg,#F7C79A,var(--brand));border-radius:28px;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:#fff;position:relative;overflow:hidden}
+.dra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dra .lbl{position:relative;background:rgba(58,42,32,.55);backdrop-filter:blur(6px);border-radius:16px;padding:12px 16px}
+.dra .lbl b{font-family:var(--serif);font-size:20px;display:block}
+.dra .mono{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%);font-family:var(--serif);font-size:96px;opacity:.35}
+.steps{display:grid;gap:14px;margin:22px 0 26px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.step b{display:block}
+.step span{color:#D9CBBF;font-size:15px}
+.hl{background:rgba(247,199,154,.14);border:1px solid rgba(247,199,154,.35);border-radius:16px;padding:14px 16px;margin-bottom:22px;color:#FBE5D2;font-size:15px}
+/* aprendé */
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
+.tip .q{font-family:var(--serif);font-size:20px;line-height:1.25;margin-bottom:8px}
+.tip p{color:var(--muted);font-size:15px;margin:0}
+/* comprar */
+.buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.bc{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
+.bc .ic{font-size:26px}
+.bc h3{font-size:20px;margin:8px 0}
+.bc p,.bc li{color:var(--muted);font-size:15px;margin:0}
+.bc ul{margin:0;padding-left:18px}
+.bc .tbl{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.bc .tbl b{font-variant-numeric:tabular-nums}
+/* footer */
+footer{background:var(--cream);padding:40px 0 calc(40px + env(safe-area-inset-bottom));margin-top:30px}
+footer .wrap{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer p{color:var(--muted);font-size:14px;margin:6px 0}
+footer a{font-weight:600}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;background:#1F8A4C;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(31,138,76,.35);text-decoration:none}
+.fab svg{width:30px;height:30px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none}
+.toast.on{opacity:1}
+.upd{font-size:13px;color:var(--muted);margin-top:16px}
+@media (max-width:860px){
+  .nav{display:none}
+  .hd .btn{margin-left:auto}
+  .hero{padding:30px 0 20px}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-art{max-width:340px;margin:10px auto 0;width:100%}
+  section{padding:40px 0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pb{padding:10px 12px 12px}
+  .pb .nm{font-size:15px}
+  .pb .ft{flex-direction:column;align-items:flex-start;gap:4px}
+  .ase{grid-template-columns:1fr;padding:28px 22px;border-radius:28px}
+  .dra{aspect-ratio:16/11}
+  .sd{grid-template-columns:1fr;padding:18px 20px 24px}
+  .sd .ph{max-width:260px;margin:0 auto;width:100%}
+  .wrap{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Mapayas, inicio"><i>m</i>Mapayas</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#productos">Productos</a><a href="#asesoria">Asesoría</a><a href="#aprenda">Aprenda</a><a href="#comprar">Cómo comprar</a>
+    </nav>
+    <a class="btn pri sm" href="#productos">Ver productos</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Skincare original · Costa Rica</span>
+        <h1>Su piel no necesita tendencias, necesita una rutina <em>pensada para usted.</em></h1>
+        <p>Productos originales de las marcas que ama y asesoría profesional de la Dra. María Paula Campos, farmacéutica y máster en dermocosmética.</p>
+        <div class="ctas"><a class="btn pri" href="#productos">¿Qué hay para mi piel?</a><a class="btn" href="#asesoria">Agendar asesoría</a></div>
+        <div class="trust"><span>Productos originales</span><span>Envíos a todo el país</span><span>Asesoría profesional</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="card">
+          <small>Rutina de ejemplo · piel mixta</small>
+          <b>Mañana: limpiar, tratar y proteger</b>
+          <small>Limpiador suave · Sérum de niacinamida · Protector solar</small>
+          <div class="row"><span class="tag">Manchas</span><span class="tag">Poros</span><span class="tag">Protección solar</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="productos">
+    <div class="wrap">
+      <div class="sh"><div class="grow"><h2>¿Qué hay para mi piel?</h2><p>Elija lo que quiere tratar y vea lo que tenemos disponible hoy. Si no sabe qué elegir, le ayudamos por WhatsApp.</p></div></div>
+      <div class="needs" id="needs" role="tablist" aria-label="Necesidades de la piel"></div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Buscar producto o marca…" aria-label="Buscar">
+        <select id="cat" aria-label="Tipo de producto"><option value="">Todos los productos</option></select>
+        <select id="mk" aria-label="Marca"><option value="">Todas las marcas</option></select>
+      </div>
+      <div class="count" id="count"></div>
+      <div class="grid" id="grid"><div class="empty">Cargando productos…</div></div>
+      <div class="upd" id="upd"></div>
+    </div>
+  </section>
+
+  <section id="asesoria">
+    <div class="wrap">
+      <div class="ase">
+        <div class="dra" id="dra"><span class="mono">MP</span><div class="lbl"><b>Dra. María Paula Campos</b>Farmacéutica · M. Sc. en Dermocosmética</div></div>
+        <div>
+          <span class="eyebrow" style="color:#F7C79A">Asesoría personalizada</span>
+          <h2>Elegir mejor, <em>no usar más.</em></h2>
+          <p>Una buena rutina no tiene que ser larga: tiene que ser la adecuada para su tipo de piel y sus necesidades reales. En la asesoría revisamos su piel y armamos juntas una rutina simple, segura y efectiva.</p>
+          <div class="steps">
+            <div class="step"><i>1</i><div><b>Valoración de su piel</b><span>Tipo de piel, lo que le preocupa, lo que usa hoy y sus objetivos.</span></div></div>
+            <div class="step"><i>2</i><div><b>Rutina a su medida</b><span>Pasos de mañana y noche, con indicaciones claras de cómo y cuándo usar cada producto.</span></div></div>
+            <div class="step"><i>3</i><div><b>Seguimiento</b><span>Le acompañamos en las semanas siguientes para ajustar lo que haga falta.</span></div></div>
+          </div>
+          <div class="hl">💛 El costo de la asesoría se le rebaja de los productos que compre con nosotros.</div>
+          <a class="btn pri" id="ase-wa" href="#" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aprenda">
+    <div class="wrap">
+      <div class="sh"><div class="grow"><h2>Aprenda a entender su piel</h2><p>Dermocosmética sin complicaciones, con la Dra. Campos. Más consejos en <a href="https://www.instagram.com/dracampos.skin/" target="_blank" rel="noopener">@dracampos.skin</a>.</p></div></div>
+      <div class="tips">
+        <div class="tip"><div class="q">¿Más productos, mejores resultados?</div><p>No siempre. Saturar la piel con muchos activos puede irritarla y dañar la barrera cutánea. La clave es elegir bien.</p></div>
+        <div class="tip"><div class="q">¿Quiere empezar con retinol?</div><p>Incorpórelo poco a poco para evitar irritación y descamación. Más cantidad no es mejor: la constancia sí.</p></div>
+        <div class="tip"><div class="q">¿Las cápsulas reemplazan el protector?</div><p>No. La fotoprotección oral es un complemento; el protector solar tópico y la reaplicación siguen siendo indispensables.</p></div>
+        <div class="tip"><div class="q">Manchas: no todas se tratan igual</div><p>Antes de usar despigmentantes conviene saber qué tipo de mancha tiene. Constancia y protector diario hacen la diferencia.</p></div>
+        <div class="tip"><div class="q">Desmaquillarse también es skincare</div><p>El maquillaje y el protector no siempre salen solo con agua y jabón. Un bálsamo o bifásico es un gran primer paso.</p></div>
+        <div class="tip"><div class="q">¿Qué ingrediente necesita su piel?</div><p>Niacinamida, vitamina C, ácido salicílico, ceramidas… cada uno sirve para algo distinto. Lo correcto depende de usted.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comprar">
+    <div class="wrap">
+      <div class="sh"><div class="grow"><h2>Cómo comprar</h2><p>Simple y por WhatsApp. Le respondemos personalmente.</p></div></div>
+      <div class="buy">
+        <div class="bc"><div class="ic">💬</div><h3>1. Escríbanos</h3><p>Toque "Pedir por WhatsApp" en el producto que le guste, o escríbanos para que le ayudemos a elegir.</p></div>
+        <div class="bc"><div class="ic">💳</div><h3>2. Pague</h3><ul><li>SINPE Móvil</li><li>Transferencia bancaria</li><li>Efectivo en entrega personal</li></ul></div>
+        <div class="bc"><div class="ic">📦</div><h3>3. Reciba</h3><div class="tbl"><span>Envío dentro del GAM</span><b>₡3.000</b></div><div class="tbl"><span>Envío fuera del GAM</span><b>₡3.500</b></div><p style="margin-top:8px">Enviamos a todo el país.</p></div>
+        <div class="bc"><div class="ic">✨</div><h3>Productos originales</h3><p>Compramos directamente en tiendas oficiales y con distribuidores autorizados en Costa Rica.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="#inicio"><i>m</i>Mapayas</a><p>Belleza, cosmética y cuidado personal.<br>Costa Rica 🇨🇷</p></div>
+    <div><p><b>Síganos</b></p><p><a href="https://www.instagram.com/mapayasskincare.cr/" target="_blank" rel="noopener">@mapayasskincare.cr</a></p><p><a href="https://www.instagram.com/dracampos.skin/" target="_blank" rel="noopener">@dracampos.skin</a></p></div>
+    <div><p><b>Escríbanos</b></p><p><a id="ft-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></p></div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg></a>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Detalle del producto"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+// ===== Ajustes de la tienda =====
+const WA_NUM = '';                                            // número con código de país, ej. 50688887777 (permite mensajes listos)
+const WA_LINK = 'https://wa.me/message/WQPQCRWTFQXCH1';       // enlace del perfil de Instagram
+const NEEDS = ['Manchas', 'Acné', 'Hidratación', 'Sensibilidad', 'Antiedad', 'Protección solar', 'Poros y grasa', 'Barrera cutánea', 'Ojeras', 'Cuerpo', 'Cabello', 'Maquillaje'];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const crc = n => '₡' + Math.round(+n || 0).toLocaleString('es-CR').replace(/\s/g, '.').replace(/,/g, '.');
+const wa = txt => WA_NUM ? 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(txt) : WA_LINK;
+const track = name => { try { if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:name, title:name, event:true}); } catch(e){} };
+let P = [], st = {need:'', q:'', cat:'', mk:''};
+
+['fab', 'ft-wa'].forEach(id => $(id).href = wa('Hola Mapayas 🧡 Quisiera hacer una consulta.'));
+$('ase-wa').href = wa('Hola 🧡 Me gustaría agendar una asesoría de piel con la Dra. Campos.');
+$('ase-wa').addEventListener('click', () => track('agendar-asesoria'));
+
+const ICON = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="6" width="20" height="9" rx="2"/><path d="M24 15v5c-5 2-8 6-8 11v22a5 5 0 0 0 5 5h22a5 5 0 0 0 5-5V31c0-5-3-9-8-11v-5"/><path d="M22 36h20"/></svg>';
+function photo(p, big){
+  if(p.foto) return '<img src="' + esc(/^https?:|\//.test(p.foto) ? p.foto : 'fotos/' + p.foto) + '" alt="' + esc(p.marca + ' ' + p.n) + '" loading="lazy">';
+  return '<div class="ini">' + ICON + '<span>' + esc(p.marca) + '</span></div>';
+}
+function avTxt(p){ return p.est === 'D' ? 'Disponible' : p.est === 'U' ? 'Últimas unidades' : 'Agotado'; }
+function priceH(p){ return p.antes > p.precio ? '<s>' + crc(p.antes) + '</s>' + crc(p.precio) : crc(p.precio); }
+
+function render(){
+  const q = norm(st.q);
+  const L = P.filter(p => (!st.need || p.necs.includes(st.need)) && (!st.cat || p.cat === st.cat) && (!st.mk || p.marca === st.mk) && (!q || norm([p.marca, p.n, p.var, p.cat, p.necs.join(' ')].join(' ')).includes(q)))
+    .sort((a, b) => ({D:0, U:0, A:1}[a.est] - {D:0, U:0, A:1}[b.est]) || a.marca.localeCompare(b.marca) || a.n.localeCompare(b.n));
+  const disp = L.filter(p => p.est !== 'A').length;
+  $('count').textContent = L.length ? disp + ' producto' + (disp === 1 ? '' : 's') + ' disponible' + (disp === 1 ? '' : 's') + (st.need ? ' para ' + st.need.toLowerCase() : '') : '';
+  $('grid').innerHTML = L.map(p => '<button class="pc' + (p.est === 'A' ? ' off' : '') + '" type="button" data-id="' + esc(p.id) + '"><div class="ph">' + photo(p) + (p.antes > p.precio && p.est !== 'A' ? '<span class="badge">Promo</span>' : '') + '</div><div class="pb"><span class="mk">' + esc(p.marca) + '</span><span class="nm">' + esc(p.n) + '</span>' + (p.var || p.pres ? '<span class="vr">' + esc([p.var, p.pres].filter(Boolean).join(' · ')) + '</span>' : '') + '<div class="ft"><span class="price">' + priceH(p) + '</span><span class="av ' + p.est + '">' + avTxt(p) + '</span></div></div></button>').join('')
+    || '<div class="empty">No encontramos productos con ese filtro.<br><a href="' + esc(wa('Hola 🧡 Estoy buscando algo para ' + (st.need || st.q || 'mi piel') + '. ¿Me pueden ayudar?')) + '" target="_blank" rel="noopener">Pregúntenos por WhatsApp</a> y le ayudamos a encontrarlo.</div>';
+}
+function needs(){
+  const used = new Set(P.flatMap(p => p.necs));
+  const list = NEEDS.filter(n => used.has(n)).concat([...used].filter(n => !NEEDS.includes(n)));
+  $('needs').innerHTML = '<button class="chip' + (!st.need ? ' on' : '') + '" data-need="">Todo</button>' + list.map(n => '<button class="chip' + (st.need === n ? ' on' : '') + '" data-need="' + esc(n) + '">' + esc(n) + '</button>').join('');
+}
+function openP(id){
+  const p = P.find(x => x.id === id); if(!p) return; track('ver-producto-' + p.id);
+  const name = [p.marca, p.n, p.var, p.pres].filter(Boolean).join(' ');
+  const pedir = p.est === 'A' ? 'Hola 🧡 ¿Me avisan cuando vuelva a tener ' + name + '?' : 'Hola 🧡 Me interesa ' + name + ' (' + crc(p.precio) + '). ¿Está disponible?';
+  $('sheet').innerHTML = '<div class="grab"></div><button class="x" type="button" aria-label="Cerrar" data-close>✕</button><div class="sd"><div class="ph">' + photo(p, true) + '</div><div><span class="mk" style="font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)">' + esc(p.marca) + '</span><h3>' + esc(p.n) + '</h3>' + (p.var || p.pres ? '<div style="color:var(--muted)">' + esc([p.var, p.pres].filter(Boolean).join(' · ')) + '</div>' : '') +
+    '<div style="display:flex;align-items:center;gap:14px;margin-top:12px"><span class="price" style="font-size:24px">' + priceH(p) + '</span><span class="av ' + p.est + '">' + avTxt(p) + '</span></div>' +
+    (p.desc ? '<p class="desc">' + esc(p.desc) + '</p>' : '') + (p.necs.length ? '<div class="tags">' + p.necs.map(n => '<span class="tag">' + esc(n) + '</span>').join('') + '</div>' : '') +
+    '<div class="acts"><a class="btn wa" href="' + esc(wa(pedir)) + '" target="_blank" rel="noopener" data-t="' + (p.est === 'A' ? 'avisame-' : 'pedir-') + esc(p.id) + '">' + (p.est === 'A' ? 'Avísenme cuando llegue' : 'Pedir por WhatsApp') + '</a><a class="btn" href="' + esc(wa('Hola 🧡 Quisiera saber si ' + name + ' es adecuado para mi piel.')) + '" target="_blank" rel="noopener" data-t="consulta-' + esc(p.id) + '">¿Es para mi piel?</a></div>' +
+    '<p class="note">Envío ₡3.000 en el GAM y ₡3.500 fuera del GAM. Pago por SINPE, transferencia o efectivo.</p></div></div>';
+  $('sheet').classList.add('on'); $('scrim').classList.add('on'); document.body.style.overflow = 'hidden';
+  if(!WA_NUM) $('sheet').querySelectorAll('a.btn').forEach(a => a.addEventListener('click', () => { copiar(a.textContent.includes('piel') ? 'Hola 🧡 Quisiera saber si ' + name + ' es adecuado para mi piel.' : pedir); }));
+  history.replaceState(null, '', '#p-' + p.id);
+}
+function closeP(){ $('sheet').classList.remove('on'); $('scrim').classList.remove('on'); document.body.style.overflow = ''; if(location.hash.startsWith('#p-')) history.replaceState(null, '', '#productos'); }
+function copiar(t){ try { navigator.clipboard.writeText(t).then(() => toast('Mensaje copiado: péguelo en el chat')); } catch(e){} }
+let tT; function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => el.classList.remove('on'), 2600); }
+
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-need]'); if(c){ st.need = c.dataset.need; if(st.need) track('necesidad-' + norm(st.need).replace(/\s+/g, '-')); needs(); render(); return; }
+  const pc = e.target.closest('.pc'); if(pc){ openP(pc.dataset.id); return; }
+  if(e.target.closest('[data-close]') || e.target.id === 'scrim') closeP();
+  const t = e.target.closest('[data-t]'); if(t) track(t.dataset.t);
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeP(); });
+let qT; $('q').addEventListener('input', e => { st.q = e.target.value; render(); clearTimeout(qT); qT = setTimeout(() => st.q.length > 2 && track('buscar-' + norm(st.q).slice(0, 40)), 1500); });
+$('cat').addEventListener('change', e => { st.cat = e.target.value; render(); });
+$('mk').addEventListener('change', e => { st.mk = e.target.value; render(); });
+
+function load(d){
+  P = (d.p || []).map(r => ({id:r[0], marca:r[1] || '', n:r[2] || '', var:r[3] || '', pres:r[4] || '', cat:r[5] || '', necs:String(r[6] || '').split(';').map(s => s.trim()).filter(Boolean), precio:+r[7] || 0, antes:+r[8] || 0, est:r[9] || 'D', desc:r[10] || '', foto:r[11] || ''}));
+  const cats = [...new Set(P.map(p => p.cat).filter(Boolean))].sort(), mks = [...new Set(P.map(p => p.marca).filter(Boolean))].sort();
+  $('cat').innerHTML = '<option value="">Todos los productos</option>' + cats.map(c => '<option>' + esc(c) + '</option>').join('');
+  $('mk').innerHTML = '<option value="">Todas las marcas</option>' + mks.map(c => '<option>' + esc(c) + '</option>').join('');
+  needs(); render();
+  if(d.updatedAt){ const t = new Date(d.updatedAt); if(!isNaN(t)) $('upd').textContent = 'Disponibilidad actualizada: ' + t.toLocaleString('es-CR', {day:'numeric', month:'long', hour:'numeric', minute:'2-digit'}); }
+  const h = location.hash; if(h.startsWith('#p-')) openP(h.slice(3));
+}
+if(window.CATALOGO) load(window.CATALOGO);
+else fetch('catalogo/catalogo.json?t=' + Math.floor(Date.now() / 60000), {cache:'no-store'}).then(r => r.json()).then(load).catch(() => { $('grid').innerHTML = '<div class="empty">No pudimos cargar los productos. <a href="' + esc(wa('Hola 🧡 Quisiera ver qué productos tienen disponibles.')) + '" target="_blank" rel="noopener">Escríbanos por WhatsApp</a>.</div>'; });
+})();
+</script>
+</body>
+</html>
