@@ -289,6 +289,7 @@ const crc = n => '₡' + Math.round(+n || 0).toLocaleString('es-CR').replace(/\s
 const wa = txt => WA_NUM ? 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(txt) : WA_LINK;
 const track = name => { try { if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:name, title:name, event:true}); } catch(e){} };
 let P = [], st = {need:'', q:'', cat:'', mk:''}, lim = 24;
+let FOTOS = new Set();
 
 ['fab', 'ft-wa'].forEach(id => $(id).href = wa('Hola Mapayas 🧡 Quisiera hacer una consulta.'));
 $('ase-wa').href = wa('Hola 🧡 Me gustaría agendar una asesoría de piel con la Dra. Campos.');
@@ -297,6 +298,7 @@ $('ase-wa').addEventListener('click', () => track('agendar-asesoria'));
 const ICON = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="6" width="20" height="9" rx="2"/><path d="M24 15v5c-5 2-8 6-8 11v22a5 5 0 0 0 5 5h22a5 5 0 0 0 5-5V31c0-5-3-9-8-11v-5"/><path d="M22 36h20"/></svg>';
 function photo(p, big){
   if(p.foto) return '<img src="' + esc(/^https?:|\//.test(p.foto) ? p.foto : 'fotos/' + p.foto) + '" alt="' + esc(p.marca + ' ' + p.n) + '" loading="lazy">';
+  if(FOTOS.has(p.id)) return '<img src="fotos/' + esc(p.id) + '.webp" alt="' + esc(p.marca + ' ' + p.n) + '" loading="lazy">';
   return '<div class="ini">' + ICON + '<span>' + esc(p.marca) + '</span></div>';
 }
 function avTxt(p){ return p.est === 'D' ? 'Disponible' : p.est === 'U' ? 'Últimas unidades' : 'Agotado'; }
@@ -355,8 +357,9 @@ function load(d){
   if(d.updatedAt){ const t = new Date(d.updatedAt); if(!isNaN(t)) $('upd').textContent = 'Disponibilidad actualizada: ' + t.toLocaleString('es-CR', {day:'numeric', month:'long', hour:'numeric', minute:'2-digit'}); }
   const h = location.hash; if(h.startsWith('#p-')) openP(h.slice(3));
 }
+const fotosP = fetch('fotos/index.json?t=' + Math.floor(Date.now() / 600000)).then(r => r.ok ? r.json() : []).then(a => { FOTOS = new Set(a); }).catch(() => {});
 if(window.CATALOGO) load(window.CATALOGO);
-else fetch('catalogo/catalogo.json?t=' + Math.floor(Date.now() / 60000), {cache:'no-store'}).then(r => r.json()).then(load).catch(() => { $('grid').innerHTML = '<div class="empty">No pudimos cargar los productos. <a href="' + esc(wa('Hola 🧡 Quisiera ver qué productos tienen disponibles.')) + '" target="_blank" rel="noopener">Escríbanos por WhatsApp</a>.</div>'; });
+else fetch('catalogo/catalogo.json?t=' + Math.floor(Date.now() / 60000), {cache:'no-store'}).then(r => r.json()).then(d => fotosP.then(() => load(d))).catch(() => { $('grid').innerHTML = '<div class="empty">No pudimos cargar los productos. <a href="' + esc(wa('Hola 🧡 Quisiera ver qué productos tienen disponibles.')) + '" target="_blank" rel="noopener">Escríbanos por WhatsApp</a>.</div>'; });
 })();
 </script>
 </body>

@@ -1,0 +1,19 @@
+{
+  "_nota": "Por cada producto del ERP (id), páginas de donde sacar la foto oficial. El flujo 'Fotos' prueba cada enlace hasta que una funciona.",
+  "psdjsplash01": ["https://www.lookfantastic.com/p/sol-de-janeiro-splash-of-sol/17905598/", "https://www.cultbeauty.com/p/sol-de-janeiro-splash-of-sol/17905598/"],
+  "p2631ee4f7a": ["https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser"],
+  "p000da2ae62": ["https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser"],
+  "p4ea16cf713": ["https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser"],
+  "p187145a104": ["https://www.cerave.com/skincare/cleansers/acne-control-cleanser"],
+  "pdaa93d1b52": ["https://www.lookfantastic.com/p/bioderma-sebium-foaming-gel-500ml/11148441/"],
+  "p953930e35b": ["https://goli.com/products/ashwagandha-gummies", "https://www.target.com/p/goli-nutrition-ashwagandha-gummies-60ct/-/A-82255356"],
+  "p8ab6eab7cc": ["https://goli.com/products/apple-cider-vinegar-gummies"],
+  "p22bd6b8dcf": ["https://naturesbounty.com/products/advanced-hair-skin-and-nails-pectin-gummies"],
+  "p9a97817de1": ["https://ulta.com/p/p-pimprod2051696", "https://naturesbounty.com/products/advanced-hair-skin-and-nails-pectin-gummies"],
+  "p3efb8a9e94": ["https://www.cerave.com/skincare/cleansers/hydrating-Cream-to-Foam-Cleanser"],
+  "pa69f0ab934": ["https://www.cerave.com/skincare/cleansers/hydrating-Cream-to-Foam-Cleanser"],
+  "psephholiday": ["https://www.sephora.com/product/holiday-must-haves-makeup-skincare-value-set-P526757", "https://www.sephora.co.uk/p/sephora-favorites-holiday-must-haves"],
+  "pgisouhoney75": ["https://www.cultbeauty.co.uk/p/gisou-honey-gloss-ceramide-therapy-hair-mask-75ml/16247789/"],
+  "pb167948181": ["https://colorwowhair.com/products/next-level-volume-kit"],
+  "p0b7fd048b0": ["https://colorwowhair.com/products/iconic-frizz-fighters-kit"]
+}
