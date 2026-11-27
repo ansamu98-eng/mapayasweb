@@ -12,6 +12,8 @@ def get(url, binary=False):
     return data if binary else data.decode('utf-8', 'ignore')
 
 def candidatos(url):
+    if re.search(r'\.(png|jpe?g|webp)(\?|$)', url, re.I) or 'cloudfront.net' in url or '/dw/image/' in url:
+        return [url]  # ya es la foto directa
     out = []
     if '/products/' in url:
         try:
@@ -95,7 +97,7 @@ for pid, urls in fuentes.items():
             except Exception as e:
                 print('   falla', c, e)
         if ok: break
-    if not ok and pid in buscar:
+    if not ok and pid in buscar and pid not in fuentes.get('_sinFotoBuena', []):
         for c in ([] if pid in solo else por_tienda(buscar[pid])[:2]) + por_bing(buscar[pid] + (' amazon' if pid in solo else '')):
             try:
                 guardar(pid, c); print('OK*', pid, '<-', c); origen[pid] = c; ok = True; break
