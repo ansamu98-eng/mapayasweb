@@ -65,22 +65,30 @@ def por_tienda(q):
                 print('   tienda', dom, e)
     return []
 
+BUENOS = ('m.media-amazon.com', 'images-na.ssl-images-amazon.com', 'target.scene7.com', 'i5.walmartimages.com',
+          'sephora.com', 'ulta.com', 'theordinary.com', 'deciem', 'cdn.shopify.com', 'lookfantastic', 'cultbeauty', 'boots.com')
+MALOS = ('shopee', 'lazada', 'facebook', 'fbcdn', 'instagram', 'pinimg', 'tiktok', 'youtube', 'aliexpress', 'alicdn',
+         'ebay', 'reddit', 'blogspot', 'wordpress', 'mercadolibre', 'tokopedia', 'daraz')
+
 def por_bing(q):
     try:
         html = get('https://www.bing.com/images/search?' + urllib.parse.urlencode({'q': q, 'form': 'HDRSC2', 'first': 1}))
     except Exception as e:
         print('   bing', e); return []
-    return [u.replace('\\/', '/') for u in re.findall(r'murl&quot;:&quot;(https?://[^&]+?)&quot;', html)][:6]
+    urls = [u for u in re.findall(r'murl&quot;:&quot;(https?://[^&]+?)&quot;', html) if not any(m in u.lower() for m in MALOS)]
+    urls.sort(key=lambda u: 0 if any(b in u.lower() for b in BUENOS) else 1)
+    return urls[:8]
 
 fuentes = json.load(open(os.path.join(D, 'fuentes.json'), encoding='utf-8'))
 buscar = fuentes.get('_buscar', {})
+solo = set(fuentes.get('_soloBuscar', []))
 origen_p = os.path.join(D, 'origen.json')
 origen = json.load(open(origen_p)) if os.path.exists(origen_p) else {}
 faltan = []
 for pid, urls in fuentes.items():
     if pid.startswith('_') or os.path.exists(os.path.join(D, pid + '.webp')): continue
     ok = False
-    for u in urls:
+    for u in ([] if pid in solo else urls):
         for c in candidatos(u)[:4]:
             try:
                 guardar(pid, c); print('OK', pid, '<-', c); origen[pid] = c; ok = True; break
@@ -88,7 +96,7 @@ for pid, urls in fuentes.items():
                 print('   falla', c, e)
         if ok: break
     if not ok and pid in buscar:
-        for c in por_tienda(buscar[pid])[:2] + por_bing(buscar[pid]):
+        for c in ([] if pid in solo else por_tienda(buscar[pid])[:2]) + por_bing(buscar[pid] + (' amazon' if pid in solo else '')):
             try:
                 guardar(pid, c); print('OK*', pid, '<-', c); origen[pid] = c; ok = True; break
             except Exception as e:
