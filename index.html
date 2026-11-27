@@ -113,7 +113,7 @@ section{padding:56px 0}
 .ase h2 em{color:#F7C79A;font-style:italic}
 .ase p{color:#E8DCD2}
 .dra{background:linear-gradient(160deg,#F7C79A,var(--brand));border-radius:28px;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:#fff;position:relative;overflow:hidden}
-.dra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .dra .lbl{position:relative;background:rgba(58,42,32,.55);backdrop-filter:blur(6px);border-radius:16px;padding:12px 16px}
 .dra .lbl b{font-family:var(--serif);font-size:20px;display:block}
 .dra .mono{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%);font-family:var(--serif);font-size:96px;opacity:.35}
@@ -159,7 +159,7 @@ footer a{font-weight:600}
   .pb .nm{font-size:15px}
   .pb .ft{flex-direction:column;align-items:flex-start;gap:4px}
   .ase{grid-template-columns:1fr;padding:28px 22px;border-radius:28px}
-  .dra{aspect-ratio:16/11}
+  .dra{aspect-ratio:1/1}
   .sd{grid-template-columns:1fr;padding:18px 20px 24px}
   .sd .ph{max-width:260px;margin:0 auto;width:100%}
   .wrap{padding:0 16px}
@@ -217,7 +217,7 @@ footer a{font-weight:600}
   <section id="asesoria">
     <div class="wrap">
       <div class="ase">
-        <div class="dra" id="dra"><span class="mono">MP</span><div class="lbl"><b>Dra. María Paula Campos</b>Farmacéutica · M. Sc. en Dermocosmética</div></div>
+        <div class="dra" id="dra"><picture><source srcset="assets/dra-campos.webp" type="image/webp"><img src="assets/dra-campos.jpg" alt="Dra. María Paula Campos, farmacéutica y máster en dermocosmética" width="900" height="1349" loading="lazy"></picture><div class="lbl"><b>Dra. María Paula Campos</b>Farmacéutica · M. Sc. en Dermocosmética</div></div>
         <div>
           <span class="eyebrow" style="color:#F7C79A">Asesoría personalizada</span>
           <h2>Elegir mejor, <em>no usar más.</em></h2>

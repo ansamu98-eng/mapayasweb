@@ -1,19 +1,330 @@
 {
-  "_nota": "Por cada producto del ERP (id), páginas de donde sacar la foto oficial. El flujo 'Fotos' prueba cada enlace hasta que una funciona.",
-  "psdjsplash01": ["https://www.lookfantastic.com/p/sol-de-janeiro-splash-of-sol/17905598/", "https://www.cultbeauty.com/p/sol-de-janeiro-splash-of-sol/17905598/"],
-  "p2631ee4f7a": ["https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser"],
-  "p000da2ae62": ["https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser"],
-  "p4ea16cf713": ["https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser"],
-  "p187145a104": ["https://www.cerave.com/skincare/cleansers/acne-control-cleanser"],
-  "pdaa93d1b52": ["https://www.lookfantastic.com/p/bioderma-sebium-foaming-gel-500ml/11148441/"],
-  "p953930e35b": ["https://goli.com/products/ashwagandha-gummies", "https://www.target.com/p/goli-nutrition-ashwagandha-gummies-60ct/-/A-82255356"],
-  "p8ab6eab7cc": ["https://goli.com/products/apple-cider-vinegar-gummies"],
-  "p22bd6b8dcf": ["https://naturesbounty.com/products/advanced-hair-skin-and-nails-pectin-gummies"],
-  "p9a97817de1": ["https://ulta.com/p/p-pimprod2051696", "https://naturesbounty.com/products/advanced-hair-skin-and-nails-pectin-gummies"],
-  "p3efb8a9e94": ["https://www.cerave.com/skincare/cleansers/hydrating-Cream-to-Foam-Cleanser"],
-  "pa69f0ab934": ["https://www.cerave.com/skincare/cleansers/hydrating-Cream-to-Foam-Cleanser"],
-  "psephholiday": ["https://www.sephora.com/product/holiday-must-haves-makeup-skincare-value-set-P526757", "https://www.sephora.co.uk/p/sephora-favorites-holiday-must-haves"],
-  "pgisouhoney75": ["https://www.cultbeauty.co.uk/p/gisou-honey-gloss-ceramide-therapy-hair-mask-75ml/16247789/"],
-  "pb167948181": ["https://colorwowhair.com/products/next-level-volume-kit"],
-  "p0b7fd048b0": ["https://colorwowhair.com/products/iconic-frizz-fighters-kit"]
+ "_nota": "Por cada producto del ERP (id), páginas de donde sacar la foto oficial. El flujo 'Fotos' prueba cada enlace hasta que una funciona.",
+ "psdjsplash01": [
+  "https://www.lookfantastic.com/p/sol-de-janeiro-splash-of-sol/17905598/",
+  "https://www.cultbeauty.com/p/sol-de-janeiro-splash-of-sol/17905598/"
+ ],
+ "p2631ee4f7a": [
+  "https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser"
+ ],
+ "p000da2ae62": [
+  "https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser"
+ ],
+ "p4ea16cf713": [
+  "https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser"
+ ],
+ "p187145a104": [
+  "https://www.cerave.com/skincare/cleansers/acne-control-cleanser"
+ ],
+ "pdaa93d1b52": [
+  "https://www.lookfantastic.com/p/bioderma-sebium-foaming-gel-500ml/11148441/"
+ ],
+ "p953930e35b": [
+  "https://goli.com/products/ashwagandha-gummies",
+  "https://www.target.com/p/goli-nutrition-ashwagandha-gummies-60ct/-/A-82255356"
+ ],
+ "p8ab6eab7cc": [
+  "https://goli.com/products/apple-cider-vinegar-gummies"
+ ],
+ "p22bd6b8dcf": [
+  "https://naturesbounty.com/products/advanced-hair-skin-and-nails-pectin-gummies"
+ ],
+ "p9a97817de1": [
+  "https://ulta.com/p/p-pimprod2051696",
+  "https://naturesbounty.com/products/advanced-hair-skin-and-nails-pectin-gummies"
+ ],
+ "p3efb8a9e94": [
+  "https://www.cerave.com/skincare/cleansers/hydrating-Cream-to-Foam-Cleanser"
+ ],
+ "pa69f0ab934": [
+  "https://www.cerave.com/skincare/cleansers/hydrating-Cream-to-Foam-Cleanser"
+ ],
+ "psephholiday": [
+  "https://www.sephora.com/product/holiday-must-haves-makeup-skincare-value-set-P526757",
+  "https://www.sephora.co.uk/p/sephora-favorites-holiday-must-haves"
+ ],
+ "pgisouhoney75": [
+  "https://www.cultbeauty.co.uk/p/gisou-honey-gloss-ceramide-therapy-hair-mask-75ml/16247789/"
+ ],
+ "pb167948181": [
+  "https://colorwowhair.com/products/next-level-volume-kit"
+ ],
+ "p0b7fd048b0": [
+  "https://colorwowhair.com/products/iconic-frizz-fighters-kit"
+ ],
+ "p211e33e58f": [
+  "https://www.maryruthorganics.com/products/liquid-morning-multivitamin-hair-growth"
+ ],
+ "peucradbody7": [
+  "https://www.eucerinus.com/products/radiant-tone/dark-spot-corrector-body-cream"
+ ],
+ "pfe686e86c0": [
+  "https://www.lookfantastic.com/p/bioderma-sensibio-gel-moussant-500ml/11148439/"
+ ],
+ "p8949696e52": [
+  "https://www.cerave.com/skincare/moisturizers/sa-lotion-for-rough-and-bumpy-skin"
+ ],
+ "p4bfb52f438": [
+  "https://themedicube.com/products/collagen-jelly-cream"
+ ],
+ "pbe7db86480": [
+  "https://dralthea.us/products/345-relief-cream"
+ ],
+ "pd75d5b7798": [
+  "https://byoma.com/products/so-hydrated-set"
+ ],
+ "p9589366047": [
+  "https://trulybeauty.com/products/black-jelly-blemish-treatment-serum"
+ ],
+ "p9ab94d28ef": [
+  "https://www.vichyusa.com/mineral-89/mineral-89-100h-moisture-boosting-cream-rich/"
+ ],
+ "p307b30ef83": [
+  "https://www.goodmolecules.com/products/niacinamide-serum"
+ ],
+ "pc5a8329e5a": [
+  "https://www.goodmolecules.com/products/niacinamide-serum"
+ ],
+ "p53b76903b1": [
+  "https://www.goodmolecules.com/products/vitamin-c-booster-powder"
+ ],
+ "p71143702e4": [
+  "https://www.goodmolecules.com/products/caffeine-energizing-hydrogel-eye-patches"
+ ],
+ "p0c7978343d": [
+  "https://karseell.com/products/karseell-collagen-hair-treatment-deep-repair-conditioning-argan-oil-collagen-hair-mask-essence-for-dry-damaged-hair-all-hair-types-100ml"
+ ],
+ "pb11fa015c9": [
+  "https://www.goodmolecules.com/products/gentle-retinol-cream"
+ ],
+ "pf438c6e270": [
+  "https://www.goodmolecules.com/products/vitamin-c-serum-with-oryzanol"
+ ],
+ "pf71c452fc5": [
+  "https://www.goodmolecules.com/products/hyaluronic-acid-serum"
+ ],
+ "pd6f8789985": [
+  "https://www.goodmolecules.com/products/hyaluronic-acid-serum"
+ ],
+ "pc9ace8beaa": [
+  "https://www.goodmolecules.com/products/niacinamide-brightening-toner"
+ ],
+ "p1558f9e46d": [
+  "https://www.goodmolecules.com/products/niacinamide-brightening-toner"
+ ],
+ "p867f0c0cd8": [
+  "https://www.goodmolecules.com/products/discoloration-correcting-serum"
+ ],
+ "p6dfad6d990": [
+  "https://www.goodmolecules.com/products/discoloration-correcting-serum"
+ ],
+ "p4a21039115": [
+  "https://www.goodmolecules.com/products/lightweight-daily-moisturizer"
+ ],
+ "pdae56fb38e": [
+  "https://theordinary.com/en-us/hyaluronic-acid-2-b5-hydrating-serum-100425.html"
+ ],
+ "p3975c9932b": [
+  "https://theordinary.com/en-us/granactive-retinoid-2-emulsion-100406.html"
+ ],
+ "pdf6ad4e7ea": [
+  "https://theordinary.com/en-us/niacinamide-10-zinc-1-serum-100436.html"
+ ],
+ "pb985800994": [
+  "https://theordinary.com/en-us/aha-30-bha-2-peeling-solution-100403.html"
+ ],
+ "p6738a75724": [
+  "https://theordinary.com/en-us/lactic-acid-10-ha-exfoliator-100411.html"
+ ],
+ "pc31f8e31fb": [
+  "https://theordinary.com/en-us/niacinamide-10-zinc-1-serum-100436.html"
+ ],
+ "p9832deae99": [
+  "https://theordinary.com/en-us/azelaic-acid-suspension-10-exfoliator-100407.html"
+ ],
+ "pe0651b47da": [
+  "https://theordinary.com/en-us/hyaluronic-acid-2-b5-serum-with-ceramides-100637.html"
+ ],
+ "pdc4c25fd9f": [
+  "https://www.k18hair.com/products/ultimate-reset-repair-duo",
+  "https://www.sephora.com/product/k18-ultimate-reset-repair-duo-P512345"
+ ],
+ "p6a8881fedd": [
+  "https://www.clinique.com/product/1687/5054/skincare/moisturizers/dramatically-different-moisturizing-lotion"
+ ],
+ "pf5852c4b81": [
+  "https://www.goodmolecules.com/products/yerba-mate-wake-up-eye-gel"
+ ],
+ "p19c09d2def": [
+  "https://theordinary.com/en-us/vitamin-c-suspension-23-ha-spheres-2-serum-100429.html"
+ ],
+ "pc2a6e25467": [
+  "https://bodyglide.com/products/body-glide-original-anti-chafe-balm"
+ ],
+ "p955dedb725": [
+  "https://www.goodmolecules.com/products/facial-massaging-roller"
+ ],
+ "p9799a561d9": [
+  "https://theordinary.com/en-us/salicylic-acid-2-solution-serum-100627.html"
+ ],
+ "pd9301d7e50": [
+  "https://www.gisou.com/products/honey-gloss-ceramide-therapy-hair-mask"
+ ],
+ "p2a047aaac8": [
+  "https://theordinary.com/en-us/retinal-0-2-emulsion-serum-100637.html"
+ ],
+ "pe9ae49b0cf": [
+  "https://skin1004.com/products/madagascar-centella-quick-calming-pad"
+ ],
+ "pac885dd0b4": [
+  "https://theordinary.com/en-us/caffeine-solution-5-egcg-eye-serum-100411.html"
+ ],
+ "pa32d16afa1": [
+  "https://themedicube.com/products/deep-vita-c-capsule-cream"
+ ],
+ "p4b0d408362": [
+  "https://themedicube.com/products/collagen-night-wrapping-mask"
+ ],
+ "p65b833de09": [
+  "https://www.eucerinus.com/products/radiant-tone/radiant-tone-eye-cream"
+ ],
+ "p6c79aba997": [
+  "https://www.got2b.com/en-us/products/styling-glue-gels/glued-styling-spiking-glue.html",
+  "https://www.amazon.com/dp/B000YJ2SLG"
+ ],
+ "p563c22b3ec": [
+  "https://www.got2b.com/en-us/products/styling-glue-gels/glued-styling-spiking-glue.html"
+ ],
+ "p1069c42cde": [
+  "https://www.amazon.com/s?k=SNTE+hair+wax+stick"
+ ],
+ "pf22b0e3f6b": [
+  "https://www.rilastil.com/en/products/acnestil-cleansing-gel"
+ ],
+ "pbf6fa32076": [
+  "https://www.rilastil.com/en/products/acnestil-cleansing-mousse"
+ ],
+ "pcc3220a189": [
+  "https://www.mariobadescu.com/products/pore-minimizer"
+ ],
+ "p1003bb8b6b": [
+  "https://www.neutrogena.com/products/sun/beach-defense-kids-sunscreen-stick-spf-60/6810081.html"
+ ],
+ "p4f268d8719": [
+  "https://www.aquaphorus.com/products/lip-repair-protect-spf-30"
+ ],
+ "p05b5df4a52": [
+  "https://mixsoon.us/products/bean-essence"
+ ],
+ "p145ab64527": [
+  "https://mixsoon.us/products/bean-essence"
+ ],
+ "pfc1bf222e9": [
+  "https://olaplex.com/products/no-7-bonding-oil"
+ ],
+ "pcc04670ecd": [
+  "https://www.neutrogena.com/products/sun/clear-face-liquid-lotion-sunscreen-broad-spectrum-spf-50/6811045.html"
+ ],
+ "p73d611530a": [
+  "https://www.neutrogena.com/products/sun/ultra-sheer-dry-touch-sunscreen-broad-spectrum-spf-45/6811047.html"
+ ],
+ "p4185e9475c": [
+  "https://panoxyl.com/products/panoxyl-overnight-spot-patches/"
+ ],
+ "p1f05f86442": [
+  "https://www.cerave.com/skincare/serums/hydrating-hyaluronic-acid-serum"
+ ],
+ "pf20a026d63": [
+  "https://celimax.com/products/retinal-shot-tightening-booster"
+ ],
+ "p5d590268bc": [
+  "https://www.cerave.com/skincare/serums/resurfacing-retinol-serum"
+ ],
+ "pe434b2046f": [
+  "https://skin1004.com/products/madagascar-centella-hyalu-cica-water-fit-sun-serum"
+ ],
+ "p4cb0058303": [
+  "https://tocobo.us/products/bio-watery-sun-screen"
+ ],
+ "pa99f5f58f5": [
+  "https://www.vichyusa.com/skin-care/serums/liftactiv-b3-serum-dark-spots/V2006.html"
+ ],
+ "pvichyvitc20": [
+  "https://www.vichyusa.com/skin-care/serums/liftactiv-vitamin-c-serum/V1980.html"
+ ],
+ "p7eb6e022a8": [
+  "https://skin1004.com/products/madagascar-centella-soothing-cream"
+ ],
+ "p392b0daf6f": [
+  "https://www.trulybeauty.com/products/soft-serve-after-shave-plump-cream"
+ ],
+ "pddc145c6ad": [
+  "https://soldejaneiro.com/products/glowmotions-glow-oil-rio-sunset"
+ ],
+ "p4e88045184": [
+  "https://www.bioderma.us/all-products/sensibio/ar-cream"
+ ],
+ "p7344407f04": [
+  "https://www.colorescience.com/products/sunforgettable-total-protection-face-shield-flex-spf-50"
+ ],
+ "p27a4ab1c2e": [
+  "https://www.goodmolecules.com/products/pimple-patches"
+ ],
+ "pa2d67a8fe8": [
+  "https://www.cerave.com/skincare/moisturizers/am-facial-moisturizing-lotion-with-sunscreen"
+ ],
+ "p24bba5e71c": [
+  "https://www.cerave.com/skincare/moisturizers/pm-facial-moisturizing-lotion"
+ ],
+ "pad12227058": [
+  "https://www.eucerin.com/products/hyaluron-filler/epigenetic-serum"
+ ],
+ "p23a5b54d4b": [
+  "https://www.vichyusa.com/skin-care/serums/mineral-89-hyaluronic-acid-serum/V1137.html"
+ ],
+ "pc90388688a": [
+  "https://www.vichyusa.com/skin-care/serums/mineral-89-hyaluronic-acid-serum/V1137.html"
+ ],
+ "prhodehlmilk": [
+  "https://www.rhodeskin.com/products/highlight-milk"
+ ],
+ "pb4cc6902ef": [
+  "https://www.neutrogena.com/products/sun/age-shield-face-oil-free-sunscreen-broad-spectrum-spf-70/6811041.html"
+ ],
+ "pc76dc3114c": [
+  "https://theordinary.com/en-us/glycolic-acid-7-exfoliating-toner-100418.html"
+ ],
+ "pf8b9596697": [
+  "https://theordinary.com/en-us/hyaluronic-acid-2-b5-serum-with-ceramides-100637.html"
+ ],
+ "plrpacnekit": [
+  "https://www.laroche-posay.us/our-products/acne-oily-skin/effaclar-daily-acne-essentials-kit"
+ ],
+ "p67336eaa3b": [
+  "https://theordinary.com/en-us/saccharomyces-ferment-30-milky-toner-100636.html"
+ ],
+ "p79ea9fc75a": [
+  "https://themedicube.com/products/pdrn-pink-collagen-capsule-cream"
+ ],
+ "p3ff40df0df": [
+  "https://www.neutrogena.com/products/sun/ultra-sheer-dry-touch-sunscreen-broad-spectrum-spf-70/6811048.html"
+ ],
+ "pcbe03d92fa": [
+  "https://www.paulaschoice.com/skin-perfecting-2pct-bha-liquid-exfoliant/201.html"
+ ],
+ "pbojdaydew50": [
+  "https://beautyofjoseon.com/products/day-dew-sunscreen"
+ ],
+ "pceravemintint": [
+  "https://www.cerave.com/sunscreen/face/tinted-mineral-sunscreen-spf-30"
+ ],
+ "pccb82d0227": [
+  "https://www.laroche-posay.us/our-products/face/face-moisturizer/toleriane-double-repair-face-moisturizer-uv-spf-30"
+ ],
+ "p4f094e4c34": [
+  "https://www.isdin.com/us/product/fotoprotector-fusion-water-magic-spf-50"
+ ],
+ "pa2ec9d7efc": [
+  "https://www.maccosmetics.com/product/13847/60466/products/skincare/moisturizers/mineralize-charged-water-moisture-gel"
+ ]
 }
