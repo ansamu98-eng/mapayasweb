@@ -9,9 +9,7 @@ on:
     - cron: "*/5 * * * *"
   workflow_dispatch:
   push:
-    paths: [".github/workflows/actualizar-catalogo.yml"]
-  push:
-    paths: ["catalogo/.actualizar"]
+    paths: [".github/workflows/actualizar-catalogo.yml", "catalogo/.actualizar"]
 
 permissions:
   contents: write
