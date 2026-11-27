@@ -1,9 +1,5 @@
 {
  "_nota": "Por cada producto del ERP (id), páginas de donde sacar la foto oficial. El flujo 'Fotos' prueba cada enlace hasta que una funciona.",
- "psdjsplash01": [
-  "https://www.lookfantastic.com/p/sol-de-janeiro-splash-of-sol/17905598/",
-  "https://www.cultbeauty.com/p/sol-de-janeiro-splash-of-sol/17905598/"
- ],
  "p2631ee4f7a": [
   "https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser"
  ],
@@ -312,9 +308,6 @@
  "pcbe03d92fa": [
   "https://www.paulaschoice.com/skin-perfecting-2pct-bha-liquid-exfoliant/201.html"
  ],
- "pbojdaydew50": [
-  "https://beautyofjoseon.com/products/day-dew-sunscreen"
- ],
  "pceravemintint": [
   "https://www.cerave.com/sunscreen/face/tinted-mineral-sunscreen-spf-30"
  ],
@@ -326,5 +319,12 @@
  ],
  "pa2ec9d7efc": [
   "https://www.maccosmetics.com/product/13847/60466/products/skincare/moisturizers/mineralize-charged-water-moisture-gel"
+ ],
+ "pcd2980b22f": [
+  "https://beautyofjoseon.com/products/day-dew-sunscreen"
+ ],
+ "pmwvfcodp7c4i": [
+  "https://www.lookfantastic.com/p/sol-de-janeiro-splash-of-sol/17905598/",
+  "https://www.cultbeauty.com/p/sol-de-janeiro-splash-of-sol/17905598/"
  ]
 }
