@@ -22,7 +22,10 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-button,input,select{font-family:inherit;font-size:15px;color:var(--ink)}
+button,input,select{font-family:inherit;font-size:16px;color:var(--ink)}
+::selection{background:var(--brand-l);color:var(--ink)}
+html{accent-color:var(--brand);caret-color:var(--brand)}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.3px;line-height:1.15;margin:0;text-wrap:balance}
@@ -44,13 +47,18 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.3px;line-heig
 /* hero */
 .hero{padding:56px 0 40px;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--brand-d);margin-bottom:14px}
 .hero h1{font-size:clamp(36px,5.2vw,60px)}
 .hero h1 em{font-style:italic;color:var(--brand-d)}
 .hero p{font-size:18px;color:var(--muted);max-width:540px;margin:18px 0 26px}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:14px;font-weight:600;color:var(--muted)}
-.trust span::before{content:"✓";color:var(--brand);margin-right:6px;font-weight:700}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust .ico{width:16px;height:16px;color:var(--brand);stroke-width:2.4}
+.quick{margin-top:30px}
+.quick b{display:block;font-size:14px;font-weight:700;margin-bottom:10px}
+.quick div{display:flex;flex-wrap:wrap;gap:8px}
+.quick a{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:99px;background:var(--surface);border:1.5px solid var(--line);font-weight:600;font-size:15px;text-decoration:none;transition:border-color .15s,background .15s}
+.quick a:hover{border-color:var(--brand);background:var(--brand-l)}
 .hero-art{position:relative;aspect-ratio:1/1.05;border-radius:44% 56% 52% 48%/48% 44% 56% 52%;background:radial-gradient(circle at 30% 30%,#F2B47A,var(--brand) 70%);display:grid;place-items:center;box-shadow:0 30px 60px rgba(168,90,15,.22)}
 .hero-art .card{background:#fff;border-radius:22px;padding:20px 22px;width:78%;box-shadow:0 16px 40px rgba(58,42,32,.18)}
 .hero-art .card b{font-family:var(--serif);font-size:20px;display:block;margin-bottom:6px}
@@ -64,9 +72,9 @@ section{padding:56px 0}
 .sh p{color:var(--muted);margin:6px 0 0;max-width:620px}
 .sh .grow{flex:1;min-width:260px}
 /* catálogo */
-.needs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}
-.needs::-webkit-scrollbar{display:none}
-.chip{flex:none;scroll-snap-align:start;height:42px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;white-space:nowrap}
+.needs{display:flex;gap:8px;flex-wrap:wrap;padding:2px 0 10px}
+.chip{flex:none;height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;white-space:nowrap}
+.chip:hover{border-color:var(--brand)}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 22px}
 .tools input,.tools select{height:46px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:var(--surface)}
@@ -78,13 +86,14 @@ section{padding:56px 0}
 .pc.off{opacity:.62}
 .ph{aspect-ratio:1/1;background:var(--cream);position:relative;display:grid;place-items:center;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover}
-.ph .ini{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--brand-d)}
-.ph .ini svg{width:62px;height:62px;opacity:.85}
-.ph .ini span{font-family:var(--serif);font-size:15px;font-weight:600;text-align:center;padding:0 12px;color:var(--ink);opacity:.75}
+.ph img{background:#fff}
+.ph .ini{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;width:100%;height:100%;background:linear-gradient(160deg,var(--cream),#F0DFCF)}
+.ph .ini b{font-family:var(--serif);font-weight:600;font-size:clamp(18px,2.2vw,24px);line-height:1.1;color:var(--brand-d);letter-spacing:-.3px}
+.ph .ini small{font-size:12px;font-weight:600;color:var(--muted)}
 .badge{position:absolute;top:12px;left:12px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
 .pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px;flex:1}
 .pb .mk{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
-.pb .nm{font-weight:700;font-size:16px;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pb .nm{font-weight:700;font-size:16px;line-height:1.3;overflow-wrap:break-word;hyphens:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pb .vr{font-size:14px;color:var(--muted)}
 .pb .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
 .price{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
@@ -122,17 +131,22 @@ section{padding:56px 0}
 .step i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
 .step b{display:block}
 .step span{color:#D9CBBF;font-size:15px}
-.hl{background:rgba(247,199,154,.14);border:1px solid rgba(247,199,154,.35);border-radius:16px;padding:14px 16px;margin-bottom:22px;color:#FBE5D2;font-size:15px}
+.hl{display:flex;gap:10px;align-items:flex-start;background:rgba(247,199,154,.14);border:1px solid rgba(247,199,154,.35);border-radius:16px;padding:14px 16px;margin-bottom:22px;color:#FBE5D2;font-size:15px}
+.hl .ico{color:#F7C79A;width:20px;height:20px;margin-top:1px}
 /* aprendé */
-.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.tip{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
-.tip .q{font-family:var(--serif);font-size:20px;line-height:1.25;margin-bottom:8px}
-.tip p{color:var(--muted);font-size:15px;margin:0}
+.tips{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:1px solid var(--line)}
+.tip{padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.tip .q{font-family:var(--serif);font-size:21px;line-height:1.25;margin-bottom:6px}
+.tip p{color:var(--muted);font-size:16px;margin:0;max-width:52ch}
+.sign{display:flex;align-items:center;gap:12px;margin-top:22px;color:var(--muted);font-size:15px}
+.sign img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 18%}
 /* comprar */
-.buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.bc{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
-.bc .ic{font-size:26px}
-.bc h3{font-size:20px;margin:8px 0}
+.buy{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bc{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px}
+.bc .ic{width:44px;height:44px;border-radius:50%;background:var(--brand-l);color:var(--brand-d);display:grid;place-items:center}
+.bc h3{font-size:20px;margin:14px 0 8px}
+.orig{display:flex;align-items:center;gap:10px;margin-top:18px;color:var(--muted);font-size:15px}
+.orig .ico{color:var(--brand)}
 .bc p,.bc li{color:var(--muted);font-size:15px;margin:0}
 .bc ul{margin:0;padding-left:18px}
 .bc .tbl{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
@@ -152,14 +166,23 @@ footer a{font-weight:600}
   .hd .btn{margin-left:auto}
   .hero{padding:30px 0 20px}
   .hero .wrap{grid-template-columns:1fr}
-  .hero-art{max-width:340px;margin:10px auto 0;width:100%}
+  .hero-art{display:none}
+  .hero p{font-size:17px;margin:14px 0 22px}
+  .hero .ctas .btn{flex:1 1 100%}
+  .quick{display:none}
+  .trust{gap:8px 18px}
+  .tools{display:grid;grid-template-columns:1fr 1fr}
+  .tools input{grid-column:1/-1;min-width:0}
+  .tools select{min-width:0;width:100%}
+  .tips{grid-template-columns:1fr}
+  .buy{grid-template-columns:1fr}
   section{padding:40px 0}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .pb{padding:10px 12px 12px}
   .pb .nm{font-size:15px}
   .pb .ft{flex-direction:column;align-items:flex-start;gap:4px}
   .ase{grid-template-columns:1fr;padding:28px 22px;border-radius:28px}
-  .dra{aspect-ratio:1/1}
+  .dra{aspect-ratio:4/5;max-height:440px}
   .sd{grid-template-columns:1fr;padding:18px 20px 24px}
   .sd .ph{max-width:260px;margin:0 auto;width:100%}
   .wrap{padding:0 16px}
@@ -181,11 +204,11 @@ footer a{font-weight:600}
   <div class="hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Skincare original · Costa Rica</span>
         <h1>Su piel no necesita tendencias, necesita una rutina <em>pensada para usted.</em></h1>
         <p>Productos originales de las marcas que ama y asesoría profesional de la Dra. María Paula Campos, farmacéutica y máster en dermocosmética.</p>
         <div class="ctas"><a class="btn pri" href="#productos">¿Qué hay para mi piel?</a><a class="btn" href="#asesoria">Agendar asesoría</a></div>
-        <div class="trust"><span>Productos originales</span><span>Envíos a todo el país</span><span>Asesoría profesional</span></div>
+        <div class="trust"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Productos originales</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Envíos a todo el país</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Asesoría profesional</span></div>
+        <div class="quick"><b>¿Qué quiere tratar?</b><div><a href="#productos" data-need="Acné">Acné</a><a href="#productos" data-need="Manchas">Manchas</a><a href="#productos" data-need="Hidratación">Hidratación</a><a href="#productos" data-need="Sensibilidad">Sensibilidad</a><a href="#productos" data-need="Antiedad">Antiedad</a><a href="#productos" data-need="Protección solar">Protección solar</a></div></div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <img src="assets/sello.svg" alt="" style="position:absolute;width:30%;top:-4%;right:-2%;transform:rotate(-8deg);filter:drop-shadow(0 8px 16px rgba(0,0,0,.15))">
@@ -205,8 +228,8 @@ footer a{font-weight:600}
       <div class="needs" id="needs" role="tablist" aria-label="Necesidades de la piel"></div>
       <div class="tools">
         <input id="q" type="search" placeholder="Buscar producto o marca…" aria-label="Buscar">
-        <select id="cat" aria-label="Tipo de producto"><option value="">Todos los productos</option></select>
-        <select id="mk" aria-label="Marca"><option value="">Todas las marcas</option></select>
+        <select id="cat" aria-label="Tipo de producto"><option value="">Categoría</option></select>
+        <select id="mk" aria-label="Marca"><option value="">Marca</option></select>
       </div>
       <div class="count" id="count"></div>
       <div class="grid" id="grid"><div class="empty">Cargando productos…</div></div>
@@ -219,7 +242,6 @@ footer a{font-weight:600}
       <div class="ase">
         <div class="dra" id="dra"><picture><source srcset="assets/dra-campos.webp" type="image/webp"><img src="assets/dra-campos.jpg" alt="Dra. María Paula Campos, farmacéutica y máster en dermocosmética" width="900" height="1349" loading="lazy"></picture><div class="lbl"><b>Dra. María Paula Campos</b>Farmacéutica · M. Sc. en Dermocosmética</div></div>
         <div>
-          <span class="eyebrow" style="color:#F7C79A">Asesoría personalizada</span>
           <h2>Elegir mejor, <em>no usar más.</em></h2>
           <p>Una buena rutina no tiene que ser larga: tiene que ser la adecuada para su tipo de piel y sus necesidades reales. En la asesoría revisamos su piel y armamos juntas una rutina simple, segura y efectiva.</p>
           <div class="steps">
@@ -227,7 +249,7 @@ footer a{font-weight:600}
             <div class="step"><i>2</i><div><b>Rutina a su medida</b><span>Pasos de mañana y noche, con indicaciones claras de cómo y cuándo usar cada producto.</span></div></div>
             <div class="step"><i>3</i><div><b>Seguimiento</b><span>Le acompañamos en las semanas siguientes para ajustar lo que haga falta.</span></div></div>
           </div>
-          <div class="hl">💛 El costo de la asesoría se le rebaja de los productos que compre con nosotros.</div>
+          <div class="hl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>El costo de la asesoría se le rebaja de los productos que compre con nosotros.</span></div>
           <a class="btn pri" id="ase-wa" href="#" target="_blank" rel="noopener">Agendar por WhatsApp</a>
         </div>
       </div>
@@ -236,7 +258,7 @@ footer a{font-weight:600}
 
   <section id="aprenda">
     <div class="wrap">
-      <div class="sh"><div class="grow"><h2>Aprenda a entender su piel</h2><p>Dermocosmética sin complicaciones, con la Dra. Campos. Más consejos en <a href="https://www.instagram.com/dracampos.skin/" target="_blank" rel="noopener">@dracampos.skin</a>.</p></div></div>
+      <div class="sh"><div class="grow"><h2>Aprenda a entender su piel</h2><p>Dermocosmética sin complicaciones: dudas frecuentes sobre el cuidado de la piel, respondidas por la Dra. Campos.</p></div></div>
       <div class="tips">
         <div class="tip"><div class="q">¿Más productos, mejores resultados?</div><p>No siempre. Saturar la piel con muchos activos puede irritarla y dañar la barrera cutánea. La clave es elegir bien.</p></div>
         <div class="tip"><div class="q">¿Quiere empezar con retinol?</div><p>Incorpórelo poco a poco para evitar irritación y descamación. Más cantidad no es mejor: la constancia sí.</p></div>
@@ -245,6 +267,7 @@ footer a{font-weight:600}
         <div class="tip"><div class="q">Desmaquillarse también es skincare</div><p>El maquillaje y el protector no siempre salen solo con agua y jabón. Un bálsamo o bifásico es un gran primer paso.</p></div>
         <div class="tip"><div class="q">¿Qué ingrediente necesita su piel?</div><p>Niacinamida, vitamina C, ácido salicílico, ceramidas… cada uno sirve para algo distinto. Lo correcto depende de usted.</p></div>
       </div>
+      <div class="sign"><img src="assets/dra-campos.webp" alt="" width="44" height="44" loading="lazy"><span>Más consejos de la Dra. Campos en <a href="https://www.instagram.com/dracampos.skin/" target="_blank" rel="noopener">@dracampos.skin</a></span></div>
     </div>
   </section>
 
@@ -252,18 +275,18 @@ footer a{font-weight:600}
     <div class="wrap">
       <div class="sh"><div class="grow"><h2>Cómo comprar</h2><p>Simple y por WhatsApp. Le respondemos personalmente.</p></div></div>
       <div class="buy">
-        <div class="bc"><div class="ic">💬</div><h3>1. Escríbanos</h3><p>Toque "Pedir por WhatsApp" en el producto que le guste, o escríbanos para que le ayudemos a elegir.</p></div>
-        <div class="bc"><div class="ic">💳</div><h3>2. Pague</h3><ul><li>SINPE Móvil</li><li>Transferencia bancaria</li><li>Efectivo en entrega personal</li></ul></div>
-        <div class="bc"><div class="ic">📦</div><h3>3. Reciba</h3><div class="tbl"><span>Envío dentro del GAM</span><b>₡3.000</b></div><div class="tbl"><span>Envío fuera del GAM</span><b>₡3.500</b></div><p style="margin-top:8px">Enviamos a todo el país.</p></div>
-        <div class="bc"><div class="ic">✨</div><h3>Productos originales</h3><p>Compramos directamente en tiendas oficiales y con distribuidores autorizados en Costa Rica.</p></div>
+        <div class="bc"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg></div><h3>1. Escríbanos</h3><p>Toque "Pedir por WhatsApp" en el producto que le guste, o escríbanos para que le ayudemos a elegir.</p></div>
+        <div class="bc"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div><h3>2. Pague</h3><ul><li>SINPE Móvil</li><li>Transferencia bancaria</li><li>Efectivo en entrega personal</li></ul></div>
+        <div class="bc"><div class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h3>3. Reciba</h3><div class="tbl"><span>Envío dentro del GAM</span><b>₡3.000</b></div><div class="tbl"><span>Envío fuera del GAM</span><b>₡3.500</b></div><p style="margin-top:8px">Enviamos a todo el país.</p></div>
       </div>
+      <p class="orig"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.2z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>Todo es original: compramos directamente en tiendas oficiales y con distribuidores autorizados en Costa Rica.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div><a class="brand" href="#inicio"><img src="assets/logo.svg" alt="Mapayas" width="150" height="45"></a><p>Belleza, cosmética y cuidado personal.<br>Costa Rica 🇨🇷</p></div>
+    <div><a class="brand" href="#inicio"><img src="assets/logo.svg" alt="Mapayas" width="150" height="45"></a><p>Belleza, cosmética y cuidado personal.<br>Costa Rica</p></div>
     <div><p><b>Síganos</b></p><p><a href="https://www.instagram.com/mapayasskincare.cr/" target="_blank" rel="noopener">@mapayasskincare.cr</a></p><p><a href="https://www.instagram.com/dracampos.skin/" target="_blank" rel="noopener">@dracampos.skin</a></p></div>
     <div><p><b>Escríbanos</b></p><p><a id="ft-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></p></div>
   </div>
@@ -295,11 +318,22 @@ let FOTOS = new Set();
 $('ase-wa').href = wa('Hola 🧡 Me gustaría agendar una asesoría de piel con la Dra. Campos.');
 $('ase-wa').addEventListener('click', () => track('agendar-asesoria'));
 
-const ICON = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="6" width="20" height="9" rx="2"/><path d="M24 15v5c-5 2-8 6-8 11v22a5 5 0 0 0 5 5h22a5 5 0 0 0 5-5V31c0-5-3-9-8-11v-5"/><path d="M22 36h20"/></svg>';
+const tieneFoto = p => (p.foto || FOTOS.has(p.id)) ? 1 : 0;
 function photo(p, big){
   if(p.foto) return '<img src="' + esc(/^https?:|\//.test(p.foto) ? p.foto : 'fotos/' + p.foto) + '" alt="' + esc(p.marca + ' ' + p.n) + '" loading="lazy">';
   if(FOTOS.has(p.id)) return '<img src="fotos/' + esc(p.id) + '.webp" alt="' + esc(p.marca + ' ' + p.n) + '" loading="lazy">';
-  return '<div class="ini">' + ICON + '<span>' + esc(p.marca) + '</span></div>';
+  return '<div class="ini"><b>' + esc(p.marca || 'Mapayas') + '</b>' + (p.cat ? '<small>' + esc(p.cat) + '</small>' : '') + '</div>';
+}
+function limpio(n, marca){
+  let s = String(n || '').trim();
+  if(marca && norm(s).startsWith(norm(marca) + ' ')) s = s.slice(marca.length).trim();
+  if(s.length > 42){
+    const partes = s.split(/\s+-\s+/).filter(Boolean);
+    if(partes.length > 1) s = partes.find(x => x.length > 3 && !/^(face|facial)\s+cleanser$/i.test(x)) || partes[0];
+    const m = s.match(/^(.{18,}?)\s+(for|with|para)\s+/i); if(m && s.length > 42) s = m[1];
+    s = s.replace(/[,;:\s]+$/, '');
+  }
+  return s;
 }
 function avTxt(p){ return p.est === 'D' ? 'Disponible' : p.est === 'U' ? 'Últimas unidades' : 'Agotado'; }
 function priceH(p){ return p.antes > p.precio ? '<s>' + crc(p.antes) + '</s>' + crc(p.precio) : crc(p.precio); }
@@ -307,11 +341,11 @@ function priceH(p){ return p.antes > p.precio ? '<s>' + crc(p.antes) + '</s>' + 
 function render(){
   const q = norm(st.q);
   const L = P.filter(p => (!st.need || p.necs.includes(st.need)) && (!st.cat || p.cat === st.cat) && (!st.mk || p.marca === st.mk) && (!q || norm([p.marca, p.n, p.var, p.cat, p.necs.join(' ')].join(' ')).includes(q)))
-    .sort((a, b) => ({D:0, U:0, A:1}[a.est] - {D:0, U:0, A:1}[b.est]) || a.marca.localeCompare(b.marca) || a.n.localeCompare(b.n));
+    .sort((a, b) => ({D:0, U:0, A:1}[a.est] - {D:0, U:0, A:1}[b.est]) || (tieneFoto(b) - tieneFoto(a)) || (!a.marca - !b.marca) || a.marca.localeCompare(b.marca) || a.n.localeCompare(b.n));
   const disp = L.filter(p => p.est !== 'A').length;
   $('count').textContent = L.length ? disp + ' producto' + (disp === 1 ? '' : 's') + ' disponible' + (disp === 1 ? '' : 's') + (st.need ? ' para ' + st.need.toLowerCase() : '') : '';
   const more = L.length > lim; const LL = L.slice(0, lim);
-  $('grid').innerHTML = LL.map(p => '<button class="pc' + (p.est === 'A' ? ' off' : '') + '" type="button" data-id="' + esc(p.id) + '"><div class="ph">' + photo(p) + (p.antes > p.precio && p.est !== 'A' ? '<span class="badge">Promo</span>' : '') + '</div><div class="pb"><span class="mk">' + esc(p.marca) + '</span><span class="nm">' + esc(p.n) + '</span>' + (p.var || p.pres ? '<span class="vr">' + esc([p.var, p.pres].filter(Boolean).join(' · ')) + '</span>' : '') + '<div class="ft"><span class="price">' + priceH(p) + '</span><span class="av ' + p.est + '">' + avTxt(p) + '</span></div></div></button>').join('') + (more ? '<div class="empty" style="padding:10px"><button class="btn" type="button" data-more>Ver más productos (' + (L.length - lim) + ')</button></div>' : '')
+  $('grid').innerHTML = LL.map(p => '<button class="pc' + (p.est === 'A' ? ' off' : '') + '" type="button" data-id="' + esc(p.id) + '"><div class="ph">' + photo(p) + (p.antes > p.precio && p.est !== 'A' ? '<span class="badge">Promo</span>' : '') + '</div><div class="pb"><span class="mk">' + esc(p.marca) + '</span><span class="nm">' + esc(limpio(p.n, p.marca)) + '</span>' + (p.var || p.pres ? '<span class="vr">' + esc([p.var, p.pres].filter(Boolean).join(' · ')) + '</span>' : '') + '<div class="ft"><span class="price">' + priceH(p) + '</span><span class="av ' + p.est + '">' + avTxt(p) + '</span></div></div></button>').join('') + (more ? '<div class="empty" style="padding:10px"><button class="btn" type="button" data-more>Ver más productos (' + (L.length - lim) + ')</button></div>' : '')
     || '<div class="empty">No encontramos productos con ese filtro.<br><a href="' + esc(wa('Hola 🧡 Estoy buscando algo para ' + (st.need || st.q || 'mi piel') + '. ¿Me pueden ayudar?')) + '" target="_blank" rel="noopener">Pregúntenos por WhatsApp</a> y le ayudamos a encontrarlo.</div>';
 }
 function needs(){
@@ -338,7 +372,7 @@ let tT; function toast(t){ const el = $('toast'); el.textContent = t; el.classLi
 
 document.addEventListener('click', e => {
   if(e.target.closest('[data-more]')){ lim += 24; render(); return; }
-  const c = e.target.closest('[data-need]'); if(c){ lim = 24; st.need = c.dataset.need; if(st.need) track('necesidad-' + norm(st.need).replace(/\s+/g, '-')); needs(); render(); return; }
+  const c = e.target.closest('[data-need]'); if(c){ if(c.tagName === 'A'){ e.preventDefault(); $('productos').scrollIntoView({behavior:'smooth'}); } lim = 24; st.need = c.dataset.need; if(st.need) track('necesidad-' + norm(st.need).replace(/\s+/g, '-')); needs(); render(); return; }
   const pc = e.target.closest('.pc'); if(pc){ openP(pc.dataset.id); return; }
   if(e.target.closest('[data-close]') || e.target.id === 'scrim') closeP();
   const t = e.target.closest('[data-t]'); if(t) track(t.dataset.t);
@@ -351,8 +385,8 @@ $('mk').addEventListener('change', e => { lim = 24; st.mk = e.target.value; rend
 function load(d){
   P = (d.p || []).map(r => ({id:r[0], marca:r[1] || '', n:r[2] || '', var:r[3] || '', pres:r[4] || '', cat:r[5] || '', necs:String(r[6] || '').split(';').map(s => s.trim()).filter(Boolean), precio:+r[7] || 0, antes:+r[8] || 0, est:r[9] || 'D', desc:r[10] || '', foto:r[11] || ''}));
   const cats = [...new Set(P.map(p => p.cat).filter(Boolean))].sort(), mks = [...new Set(P.map(p => p.marca).filter(Boolean))].sort();
-  $('cat').innerHTML = '<option value="">Todos los productos</option>' + cats.map(c => '<option>' + esc(c) + '</option>').join('');
-  $('mk').innerHTML = '<option value="">Todas las marcas</option>' + mks.map(c => '<option>' + esc(c) + '</option>').join('');
+  $('cat').innerHTML = '<option value="">Categoría</option>' + cats.map(c => '<option>' + esc(c) + '</option>').join('');
+  $('mk').innerHTML = '<option value="">Marca</option>' + mks.map(c => '<option>' + esc(c) + '</option>').join('');
   needs(); render();
   if(d.updatedAt){ const t = new Date(d.updatedAt); if(!isNaN(t)) $('upd').textContent = 'Disponibilidad actualizada: ' + t.toLocaleString('es-CR', {day:'numeric', month:'long', hour:'numeric', minute:'2-digit'}); }
   const h = location.hash; if(h.startsWith('#p-')) openP(h.slice(3));
