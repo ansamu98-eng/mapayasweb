@@ -47,7 +47,35 @@ def guardar(pid, img_url):
     s = max(im.size); sq = Image.new('RGB', (s, s), (255, 255, 255)); sq.paste(im, ((s - im.width) // 2, (s - im.height) // 2))
     sq.thumbnail((800, 800)); sq.save(os.path.join(D, pid + '.webp'), 'WEBP', quality=82)
 
+TIENDAS = {  # tiendas oficiales en Shopify: se busca el producto por nombre
+    'good molecules': 'www.goodmolecules.com', 'medicube': 'themedicube.com', 'truly': 'www.trulybeauty.com',
+    'k18': 'www.k18hair.com', 'mixsoon': 'mixsoon.us', 'beauty of joseon': 'beautyofjoseon.com',
+    'rhode': 'www.rhodeskin.com', 'color wow': 'colorwowhair.com', 'gisou': 'www.gisou.com', 'byoma': 'byoma.com',
+    'goli': 'goli.com', 'mario badescu': 'www.mariobadescu.com', 'skin1004': 'skin1004.com', 'celimax': 'celimax.com',
+    'tocobo': 'tocobo.us', 'dr. althea': 'dr-althea.com', 'panoxyl': 'panoxyl.com', 'sol de janeiro': 'soldejaneiro.com',
+}
+
+def por_tienda(q):
+    for marca, dom in TIENDAS.items():
+        if q.lower().startswith(marca):
+            try:
+                j = json.loads(get('https://' + dom + '/search/suggest.json?' + urllib.parse.urlencode({'q': q[len(marca):].strip(), 'resources[type]': 'product', 'resources[limit]': 3})))
+                return [p.get('image') or (p.get('featured_image') or {}).get('url') for p in j['resources']['results']['products'] if p.get('image') or p.get('featured_image')]
+            except Exception as e:
+                print('   tienda', dom, e)
+    return []
+
+def por_bing(q):
+    try:
+        html = get('https://www.bing.com/images/search?' + urllib.parse.urlencode({'q': q, 'form': 'HDRSC2', 'first': 1}))
+    except Exception as e:
+        print('   bing', e); return []
+    return [u.replace('\\/', '/') for u in re.findall(r'murl&quot;:&quot;(https?://[^&]+?)&quot;', html)][:6]
+
 fuentes = json.load(open(os.path.join(D, 'fuentes.json'), encoding='utf-8'))
+buscar = fuentes.get('_buscar', {})
+origen_p = os.path.join(D, 'origen.json')
+origen = json.load(open(origen_p)) if os.path.exists(origen_p) else {}
 faltan = []
 for pid, urls in fuentes.items():
     if pid.startswith('_') or os.path.exists(os.path.join(D, pid + '.webp')): continue
@@ -55,12 +83,19 @@ for pid, urls in fuentes.items():
     for u in urls:
         for c in candidatos(u)[:4]:
             try:
-                guardar(pid, c); print('OK', pid, '<-', c); ok = True; break
+                guardar(pid, c); print('OK', pid, '<-', c); origen[pid] = c; ok = True; break
             except Exception as e:
                 print('   falla', c, e)
         if ok: break
+    if not ok and pid in buscar:
+        for c in por_tienda(buscar[pid])[:2] + por_bing(buscar[pid]):
+            try:
+                guardar(pid, c); print('OK*', pid, '<-', c); origen[pid] = c; ok = True; break
+            except Exception as e:
+                print('   falla', c, e)
     if not ok: faltan.append(pid); print('FALTA', pid)
 ids = sorted(f[:-5] for f in os.listdir(D) if f.endswith('.webp'))
 json.dump(ids, open(os.path.join(D, 'index.json'), 'w'))
 json.dump(faltan, open(os.path.join(D, 'faltan.json'), 'w'))
+json.dump(origen, open(origen_p, 'w'), indent=1)
 print(len(ids), 'fotos;', len(faltan), 'faltan')
