@@ -194,9 +194,6 @@
  "pcc3220a189": [
   "https://www.mariobadescu.com/products/pore-minimizer"
  ],
- "p1003bb8b6b": [
-  "https://www.neutrogena.com/products/sun/beach-defense-kids-sunscreen-stick-spf-60/6810081.html"
- ],
  "p4f268d8719": [
   "https://www.aquaphorus.com/products/lip-repair-protect-spf-30"
  ],
@@ -208,9 +205,6 @@
  ],
  "pfc1bf222e9": [
   "https://olaplex.com/products/no-7-bonding-oil"
- ],
- "p73d611530a": [
-  "https://www.neutrogena.com/products/sun/ultra-sheer-dry-touch-sunscreen-broad-spectrum-spf-45/6811047.html"
  ],
  "p4185e9475c": [
   "https://panoxyl.com/products/panoxyl-overnight-spot-patches/"
@@ -407,6 +401,8 @@
   "p9589366047",
   "pc2a6e25467",
   "p4f094e4c34",
-  "pcc04670ecd"
+  "pcc04670ecd",
+  "p1003bb8b6b",
+  "p73d611530a"
  ]
 }
